@@ -35,6 +35,6 @@ The input list contains all of the necessary information for Matpower to perform
 
 For an explanation of these elements, see the [Matpower User Manual](http://www.pserc.cornell.edu/matpower/manual.pdf).
 
-The output list contains two sublists.  The first of these contains data about the injections from the buses to the branches (power lines) in the system.  From this, the power flow magnitudes can be calculated.  The second output sublist contains data about the output of the generators in the system. 
+The output list contains two sublists.  The first of these contains data about the injections from the buses to the branches (power lines) in the system.  From this, the power flow magnitudes can be easily calculated from within Netlogo.  The second output sublist contains data about the output of the generators in the system. 
 
 For further details about the contents of the input and output lists of the extension, we refer to the reader to the following demonstration model: https://github.com/ABollinger/MatpowerConnectDemonstrationModel  

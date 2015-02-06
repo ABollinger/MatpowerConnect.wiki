@@ -1,16 +1,20 @@
 # The MatpowerConnect Netlogo extension
 
 ## What is it?
-MatpowerConnect is an extension for the agent-based modeling platform Netlogo.  It allows for runtime linkage between Netlogo and the power systems simulation package Matpower (http://www.pserc.cornell.edu//matpower/).  The MatpowerConnect allows for performing power flow calculations over an electricity network instantiated in Netlogo.
+MatpowerConnect is an extension for the agent-based modeling platform [Netlogo](https://ccl.northwestern.edu/netlogo/).  It allows for runtime linkage between Netlogo and the power systems simulation package [Matpower](http://www.pserc.cornell.edu//matpower/), enabling the execution of power flow calculations over an electricity network instantiated in Netlogo.  The extension uses Matpower's M-files for solving the power flow equations, but runs these files in the freely available, open source MATLAB clone GNU Octave.
 
 ## What software do I need to run the extension?
-Netlogo 5.0+ (download at https://ccl.northwestern.edu/netlogo/)
-Matpower 4.0 (download at http://www.pserc.cornell.edu//matpower/)
-GNU Octave (download at https://www.gnu.org/software/octave/)
-MatpowerConnect extension (https://github.com/ABollinger/MatpowerConnect/archive/master.zip)
+* Netlogo 5.0+ (download at https://ccl.northwestern.edu/netlogo/)
+* Matpower 4.0 (download at http://www.pserc.cornell.edu//matpower/)
+* GNU Octave (download at https://www.gnu.org/software/octave/)
+* MatpowerConnect extension (https://github.com/ABollinger/MatpowerConnect/archive/master.zip)
 
 ## How does it work?
-The MatpowerConnect extension consists of two key components.  The first of these is a set of Java classes, which (1) open a GNU Octave session, (2) translate the Netlogo inputs into a form understandable to GNU Octave, (3) pass these inputs to GNU Octave, (4) accept outputs from GNU Octave, (5) pass these back to Netlogo and (6) close the GNU Octave session.  The second key component is a MATLAB M-file which accepts inputs from the Java classes and and calls on Matpower to solve the power flow equations.  This M-file -- PowerFlowWrapper.m -- also adds an important layer of functionality to the MatpowerConnect extension by enabling the simultaneous processing of multiple networks.  Upon receiving an input from Netlogo, PowerFlowWrapper.m first identifies and separates the constituent networks and processes these sequentially using Matpower.  This means that multiple networks (or isolated components within a single network) can be effectively handled by the extension.  While the above-noted Java classes are compressed into a JAR file, PowerFlowWrapper.m is uncompressed and can easily be edited by any user familiar with the MATLAB language.  This allows users to modify and extend this code, and to take advantage of Matpower's advanced features, including AC power flow calculations and optimal power flow analysis.
+The MatpowerConnect extension consists of two key components.  The first of these is a set of Java classes, which (1) open a GNU Octave session, (2) translate the Netlogo inputs into a form understandable to GNU Octave, (3) pass these inputs to GNU Octave, (4) accept outputs from GNU Octave, (5) pass these back to Netlogo and (6) close the GNU Octave session.  
+
+The second key component is a MATLAB M-file which accepts inputs from the Java classes and and calls on Matpower to solve the power flow equations.  This M-file -- PowerFlowWrapper.m -- also adds an important layer of functionality to the MatpowerConnect extension by enabling the simultaneous processing of multiple networks.  Upon receiving an input from Netlogo, PowerFlowWrapper.m first identifies and separates the constituent networks and processes these sequentially using Matpower.  This means that multiple networks (or isolated components within a single network) can be effectively handled by the extension.  
+
+While the above-noted Java classes are compressed into a JAR file, PowerFlowWrapper.m is uncompressed and can easily be edited by any user familiar with the MATLAB language.  This allows users to modify and extend this code, and to take advantage of Matpower's advanced features, including AC power flow calculations and optimal power flow analysis.
 
 ## How can I use it?
 The MatpowerConnect Extension accepts as input a list, and receives as output a list.  Netlogo code for passing the input list to the extension and accepting the output is as follows:

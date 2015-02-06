@@ -26,11 +26,13 @@ The MatpowerConnect Extension accepts as input a list, and receives as output a 
 `set <output-list> matpowerconnect:octavetest <input-list>`
 
 The input list contains all of the necessary information for Matpower to perform power flow calculations over a defined electricity network.  The input list includes 5 elements, in the following order:
+
 1. The base MVA (usually set to 100)
 1. The bus matrix: A list describing the properties of buses (nodes) in the system
 1. The generator matrix: A list describing the properties of generators in the system
 1. The branch matrix: A list describing the properties of power lines and transformers (links) in the system
 1. The area vector
+
 For an explanation of these elements, see the [Matpower User Manual](http://www.pserc.cornell.edu/matpower/manual.pdf).
 
 The output list contains two sublists.  The first of these contains data about the injections from the buses to the branches (power lines) in the system.  From this, the power flow magnitudes can be calculated.  The second output sublist contains data about the output of the generators in the system. 

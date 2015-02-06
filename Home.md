@@ -17,9 +17,13 @@ The second key component is a MATLAB M-file which accepts inputs from the Java c
 While the above-noted Java classes are compressed into a JAR file, PowerFlowWrapper.m is uncompressed and can easily be edited by any user familiar with the MATLAB language.  This allows users to modify and extend this code, and to take advantage of Matpower's advanced features, including AC power flow calculations and optimal power flow analysis.
 
 ## How can I use it?
+In order to use the MatpowerConnect extension in a Netlogo model, place the following text at the beginning of your model code, and be sure the extension files are in a location where Netlogo will find them.
+
+`extensions[matpowerconnect]` 
+
 The MatpowerConnect Extension accepts as input a list, and receives as output a list.  Netlogo code for passing the input list to the extension and accepting the output is as follows:
 
-    `set <output-list> matpowerconnect:octavetest <input-list>`
+`set <output-list> matpowerconnect:octavetest <input-list>`
 
 The input list contains all of the necessary information for Matpower to perform power flow calculations over a defined electricity network.  The input list includes 5 elements, in the following order:
 1. The base MVA (usually set to 100)
@@ -27,7 +31,7 @@ The input list contains all of the necessary information for Matpower to perform
 1. The generator matrix: A list describing the properties of generators in the system
 1. The branch matrix: A list describing the properties of power lines and transformers (links) in the system
 1. The area vector
-For an explanation of these elements, see the Matpower User Manual (http://www.pserc.cornell.edu/matpower/manual.pdf).
+For an explanation of these elements, see the [Matpower User Manual](http://www.pserc.cornell.edu/matpower/manual.pdf).
 
 The output list contains two sublists.  The first of these contains data about the injections from the buses to the branches (power lines) in the system.  From this, the power flow magnitudes can be calculated.  The second output sublist contains data about the output of the generators in the system. 
 
